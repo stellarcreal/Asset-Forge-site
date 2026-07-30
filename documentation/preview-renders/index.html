@@ -1097,7 +1097,7 @@
 <li><strong>Point</strong> — Uses an omni-directional point light with configurable distance and shadow radius.</li>
 </ul>
 <h3 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h3>
-<p>Configure the background used for preview renders. HDRI mode uses the selected environment image plus <strong>World Rotation</strong>. Sun, Area, and Point lighting use a solid <strong>Background Color</strong>.</p>
+<p>Configure the background used for preview renders. HDRI mode uses the selected environment image with <strong>World Rotation</strong> for orientation and <strong>World Strength</strong> for brightness. Sun, Area, and Point lighting use a solid <strong>Background Color</strong>.</p>
 <h3 id="transparent-background">Transparent Background<a class="headerlink" href="#transparent-background" title="Permanent link">&para;</a></h3>
 <p>Enable transparent background for setup previews when you want the object rendered without a visible world behind it.</p>
 <h3 id="thumbnail-size">Thumbnail Size<a class="headerlink" href="#thumbnail-size" title="Permanent link">&para;</a></h3>
@@ -1145,7 +1145,7 @@
 <p>Removes custom preview images from the currently selected local assets in the Asset Browser, reverting them to Blender's default auto-generated previews.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Use <strong>Dry Run</strong> before batch rendering to preview which assets will be processed.</p>
+<p>Use <strong>Dry Run</strong> before batch rendering to check the render setup and identify obviously unsupported targets. After the real preview job finishes, the report is replaced with actual <strong>REFRESHED</strong>, <strong>RENDERED</strong>, <strong>FAILED</strong>, or <strong>SKIPPED</strong> results. Expand <strong>Issues</strong> and select a failed asset to see the runtime error reason.</p>
 </div>
 
 

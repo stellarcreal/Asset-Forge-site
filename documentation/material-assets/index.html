@@ -979,7 +979,7 @@ normal/
 <h2 id="build-options">Build Options<a class="headerlink" href="#build-options" title="Permanent link">&para;</a></h2>
 <h3 id="shader-choice">Shader Choice<a class="headerlink" href="#shader-choice" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Principled BSDF</strong> — Full PBR setup. Connects base color, roughness, metallic, normal, height, and alpha when those maps are detected.</li>
+<li><strong>Principled BSDF</strong> — Full PBR setup. Connects base color, roughness, metallic, normal, and height when those maps are detected. Materials remain opaque unless a dedicated Alpha, Opacity, or Mask texture is detected; any alpha channel embedded in the Base Color image is ignored.</li>
 <li><strong>Diffuse</strong> — Simpler shader graph. Uses base color and still applies normal and height detail when those maps are available.</li>
 </ul>
 <h3 id="material-preview">Material Preview<a class="headerlink" href="#material-preview" title="Permanent link">&para;</a></h3>

@@ -846,7 +846,7 @@
 <p>The <code>.blend</code> file must be saved before creating object assets. Blender's asset catalog system requires a saved file to write catalog data.</p>
 </div>
 <h2 id="hierarchy-controls">Hierarchy Controls<a class="headerlink" href="#hierarchy-controls" title="Permanent link">&para;</a></h2>
-<p>When your scene has parent-child object relationships, you can control how they're organized in the asset catalog:</p>
+<p>When your scene has parent-child object relationships, you can control how root objects, immediate child export roots, and assemblies are organized in the asset catalog:</p>
 <h3 id="parents">Parents<a class="headerlink" href="#parents" title="Permanent link">&para;</a></h3>
 <p>Controls where parent objects (objects that have children) are placed:</p>
 <ul>
@@ -856,13 +856,14 @@
 <li><strong>Top-Level</strong> — Place parent assets in a top-level <code>Parents</code> catalog path.</li>
 </ul>
 <h3 id="children">Children<a class="headerlink" href="#children" title="Permanent link">&para;</a></h3>
-<p>Controls where child objects are placed:</p>
+<p>Controls where immediate child export roots are placed:</p>
 <ul>
-<li><strong>Disabled</strong> — Do not create separate child object assets.</li>
-<li><strong>Same Catalog</strong> — Place child assets in the same catalog as the parent/root object.</li>
-<li><strong>Subcatalog</strong> — Place child assets in a <code>Children</code> subcatalog under the parent catalog.</li>
-<li><strong>Top-Level</strong> — Place child assets in a top-level <code>Children</code> catalog path.</li>
+<li><strong>Disabled</strong> — Do not create separate child export results.</li>
+<li><strong>Same Catalog</strong> — Place child export results in the same catalog as the parent/root object.</li>
+<li><strong>Subcatalog</strong> — Place child export results in a <code>Children</code> subcatalog under the parent catalog.</li>
+<li><strong>Top-Level</strong> — Place child export results in a top-level <code>Children</code> catalog path.</li>
 </ul>
+<p>When <strong>Children</strong> is enabled, Asset Forge promotes the immediate children of each in-scope root object to child export roots. If one of those child roots has its own descendants, Asset Forge exports it as an assembly collection instead of creating separate deeper child assets for every nested descendant.</p>
 <h3 id="assembly">Assembly<a class="headerlink" href="#assembly" title="Permanent link">&para;</a></h3>
 <p>Controls whether and where assembly collection assets are created:</p>
 <ul>
