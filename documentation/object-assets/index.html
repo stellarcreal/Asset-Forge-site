@@ -458,6 +458,12 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#apply-transforms-to-asset-copies" class="md-nav__link">
+    <span class="md-ellipsis">Apply Transforms to Asset Copies</span>
+  </a>
+</li>
+
+        <li class="md-nav__item">
   <a href="#hierarchy-controls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -749,6 +755,12 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#apply-transforms-to-asset-copies" class="md-nav__link">
+    <span class="md-ellipsis">Apply Transforms to Asset Copies</span>
+  </a>
+</li>
+
+        <li class="md-nav__item">
   <a href="#hierarchy-controls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -830,7 +842,7 @@
 
 
 <h1 id="object-assets">Object Assets<a class="headerlink" href="#object-assets" title="Permanent link">&para;</a></h1>
-<p>Asset Forge marks objects as Blender assets and writes their catalog entries automatically. Select what you want to mark, choose how the catalog should be organized, and run it in one click.</p>
+<p>Asset Forge creates generated copies of your objects, marks those copies as Blender assets, and writes their catalog entries automatically. Select what you want to assetize, choose optional transform baking and catalog organization, and run it in one click.</p>
 <h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
 <p>Choose what to mark as assets:</p>
 <ul>
@@ -845,6 +857,15 @@
 <p class="admonition-title">Important</p>
 <p>The <code>.blend</code> file must be saved before creating object assets. Blender's asset catalog system requires a saved file to write catalog data.</p>
 </div>
+<h2 id="apply-transforms-to-asset-copies">Apply Transforms to Asset Copies<a class="headerlink" href="#apply-transforms-to-asset-copies" title="Permanent link">&para;</a></h2>
+<p>Use these controls to bake selected transform components into the generated object and assembly copies while leaving the source objects unchanged:</p>
+<ul>
+<li><strong>None</strong> — Preserve location, rotation, and scale on the generated copies.</li>
+<li><strong>Location</strong> — Bake world-space location into each compatible copy.</li>
+<li><strong>Rotation</strong> — Bake world-space rotation into each compatible copy.</li>
+<li><strong>Scale</strong> — Bake world-space scale into each compatible copy.</li>
+</ul>
+<p>You can enable any combination of Location, Rotation, and Scale. If a datablock cannot accept a transform bake, Asset Forge preserves its transform and reports the skipped bake.</p>
 <h2 id="hierarchy-controls">Hierarchy Controls<a class="headerlink" href="#hierarchy-controls" title="Permanent link">&para;</a></h2>
 <p>When your scene has parent-child object relationships, you can control how root objects, immediate child export roots, and assemblies are organized in the asset catalog:</p>
 <h3 id="parents">Parents<a class="headerlink" href="#parents" title="Permanent link">&para;</a></h3>
@@ -881,6 +902,7 @@
 <ol>
 <li>Save the <code>.blend</code> file.</li>
 <li>Choose a scope (<strong>Selected Objects</strong>, <strong>Selected Collection</strong>, or <strong>All</strong>).</li>
+<li>Choose optional <strong>Apply Transforms to Asset Copies</strong> settings.</li>
 <li>Adjust <strong>Parents</strong>, <strong>Children</strong>, and <strong>Assembly</strong> placement if needed.</li>
 <li>Click <strong>Make Object Assets</strong>.</li>
 <li>Check the report panel for results.</li>
