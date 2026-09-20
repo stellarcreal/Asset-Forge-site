@@ -730,17 +730,18 @@
 
 
 <h1 id="dry-run-reports">Dry Run &amp; Reports<a class="headerlink" href="#dry-run-reports" title="Permanent link">&para;</a></h1>
-<p>Every action in Asset Forge — material builds, object asset creation, and preview renders — supports dry run. Preview exactly what will happen before anything changes, and review detailed results in the report panel.</p>
+<p>Asset Forge's material builds, object asset creation, preview renders, and preview clearing support dry run. Inspect the planned work without applying asset changes, then review detailed results in the report panel.</p>
 <h2 id="enabling-dry-run">Enabling Dry Run<a class="headerlink" href="#enabling-dry-run" title="Permanent link">&para;</a></h2>
-<p>The <strong>Dry Run</strong> toggle is in the report section at the top of the Asset Forge panel. Enable it before running any action.</p>
+<p>The <strong>Dry Run</strong> checkbox is immediately above the main action in each workflow. It is shared across workflows. When enabled, action buttons use <strong>Plan</strong> labels; no asset changes are applied.</p>
 <p>When dry run is enabled:</p>
 <ul>
 <li><strong>Material builds</strong> show what materials would be created, skipped, or overwritten — without actually creating or modifying anything.</li>
 <li><strong>Object asset creation</strong> shows which generated copies and assemblies would be created or updated, where they'd be placed, and which transforms would be baked — without writing any asset data.</li>
 <li><strong>Preview renders</strong> show which assets would be rendered — without producing any images.</li>
+<li><strong>Preview clearing</strong> lists selected local Asset Browser previews as <strong>CLEAR</strong>, without removing them. Live Preview still updates automatically as settings change; Dry Run protects asset actions, not the sample preview.</li>
 </ul>
 <h2 id="the-report-panel">The Report Panel<a class="headerlink" href="#the-report-panel" title="Permanent link">&para;</a></h2>
-<p>After every action (dry run or real), results appear in the report section at the top of the panel. The newest action replaces the previous report, so running the real operation after a dry run updates the list with the actual per-item results.</p>
+<p>After every action (dry run or real), results appear in the report section below the workflow actions. The newest action replaces the previous report, so running the real operation after a dry run updates the list with the actual per-item results.</p>
 <p>The report shows:</p>
 <ul>
 <li><strong>Summary line</strong> — Total counts: how many created, skipped, overwritten, or failed.</li>

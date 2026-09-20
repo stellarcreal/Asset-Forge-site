@@ -866,7 +866,7 @@
 <h1 id="texture-detection">Texture Detection<a class="headerlink" href="#texture-detection" title="Permanent link">&para;</a></h1>
 <p>Asset Forge's texture scanner automatically identifies and groups PBR texture maps from your folders. This page explains how the detection works and how to customize it.</p>
 <h2 id="how-scanning-works">How Scanning Works<a class="headerlink" href="#how-scanning-works" title="Permanent link">&para;</a></h2>
-<p>When you set a <strong>Texture Root</strong> and run <strong>Make Material Assets</strong>, the scanner:</p>
+<p>When you set a <strong>Texture Root</strong> and run <strong>Create Material Assets</strong>, the scanner:</p>
 <ol>
 <li>Traverses the root folder and its subfolders recursively.</li>
 <li>Identifies image files by their extension.</li>
@@ -932,7 +932,7 @@
 <h3 id="customizing-keywords">Customizing Keywords<a class="headerlink" href="#customizing-keywords" title="Permanent link">&para;</a></h3>
 <p>To add or modify keywords:</p>
 <ol>
-<li>Expand <strong>Texture Naming Keywords</strong> in the Material Assets section.</li>
+<li>Choose <strong>Material Assets</strong>, then open <strong>Advanced Settings &gt; Texture Sources &gt; Texture Naming Keywords</strong>.</li>
 <li>Edit the keyword field for the map type you want to change.</li>
 <li>Keywords are comma-separated.</li>
 </ol>
@@ -954,12 +954,12 @@ wall_normal.1003.png
 <h2 id="requirements-inference">Requirements Inference<a class="headerlink" href="#requirements-inference" title="Permanent link">&para;</a></h2>
 <p>Required maps are determined automatically:</p>
 <ol>
-<li>The scanner examines what map types exist across all texture sets in your root folder.</li>
-<li>If a map type appears consistently, it becomes required.</li>
+<li>The scanner first looks for recognized map-type folder names within your texture root.</li>
+<li>If no map-type folders are found, it uses the map types detected in root-scan textures instead.</li>
 <li>Any texture set missing a required map is skipped.</li>
 <li><strong>Base color is always required</strong> — a set without a base color map is never valid.</li>
 </ol>
-<p>This means the requirements adapt to your texture library automatically. If all your sets include normal maps, normal maps become required. If only some do, they remain optional.</p>
+<p>Requirements are not based on how often a map appears across sets. A map type can become required even when some sets lack it. Use <strong>Dry Run</strong> to see the required maps and missing inputs for each set.</p>
 <h3 id="combine-root-overrides">Combine Root + Overrides<a class="headerlink" href="#combine-root-overrides" title="Permanent link">&para;</a></h3>
 <p>When <strong>Combine Root + Overrides</strong> is enabled, required map types are merged from both the root scan and the enabled manual overrides. When disabled, overrides fully replace the root scan results for their map types.</p>
 <div class="admonition example">

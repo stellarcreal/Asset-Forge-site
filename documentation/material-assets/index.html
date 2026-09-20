@@ -931,6 +931,7 @@
 
 <h1 id="material-assets">Material Assets<a class="headerlink" href="#material-assets" title="Permanent link">&para;</a></h1>
 <p>Asset Forge builds PBR material assets from texture folders. Point it at a root directory, and it scans for texture maps, wires up shader graphs, and registers everything as assets in the Asset Browser.</p>
+<p>Choose the <strong>Material Assets</strong> workflow. <strong>Texture Source</strong> and <strong>Thumbnail Shape</strong> are available directly; manual overrides and naming keywords are under <strong>Advanced Settings &gt; Texture Sources</strong>, and shader, mapping, strength, and overwrite controls are under <strong>Advanced Settings &gt; Build Options</strong>.</p>
 <h2 id="texture-sources">Texture Sources<a class="headerlink" href="#texture-sources" title="Permanent link">&para;</a></h2>
 <h3 id="texture-root">Texture Root<a class="headerlink" href="#texture-root" title="Permanent link">&para;</a></h3>
 <p>Set <strong>Texture Root</strong> to a folder containing your texture sets. The scanner traverses subfolders recursively and groups textures by their base name, looking for common PBR map suffixes.</p>
@@ -982,8 +983,10 @@ normal/
 <li><strong>Principled BSDF</strong> — Full PBR setup. Connects base color, roughness, metallic, normal, and height when those maps are detected. Materials remain opaque unless a dedicated Alpha, Opacity, or Mask texture is detected; any alpha channel embedded in the Base Color image is ignored.</li>
 <li><strong>Diffuse</strong> — Simpler shader graph. Uses base color and still applies normal and height detail when those maps are available.</li>
 </ul>
-<h3 id="material-preview">Material Preview<a class="headerlink" href="#material-preview" title="Permanent link">&para;</a></h3>
-<p>Choose the Blender preview shape used for generated material asset thumbnails. <strong>Flat</strong>, <strong>Sphere</strong>, <strong>Cube</strong>, and <strong>Shaderball</strong> are available so you can match the preview style to the material you are building.</p>
+<p>Under <strong>Advanced Settings &gt; Build Options</strong>, <strong>Mapping</strong> selects UV or Object coordinates, while <strong>Normal Strength</strong> and <strong>Bump Strength</strong> set the corresponding shader-node strengths. These work with both Principled and Diffuse builds and appear in Dry Run reports. They affect newly built or updated materials, not unrelated existing materials.</p>
+<p>UV preserves the original behavior. Object uses local planar coordinates; it does not unwrap a mesh or provide triplanar mapping.</p>
+<h3 id="material-preview">Thumbnail Shape<a class="headerlink" href="#material-preview" title="Permanent link">&para;</a></h3>
+<p>Choose the Blender preview shape used for generated material asset thumbnails. <strong>Flat</strong>, <strong>Sphere</strong>, <strong>Cube</strong>, and <strong>Shaderball</strong> are available so you can match the preview style to the material you are building. Flat thumbnails show the source base-color image, so they do not visualize normal/bump strength changes.</p>
 <h3 id="overwrite-policy">Overwrite Policy<a class="headerlink" href="#overwrite-policy" title="Permanent link">&para;</a></h3>
 <p>Controls what happens when a material with the same name already exists:</p>
 <ul>
@@ -998,7 +1001,8 @@ normal/
 <h3 id="detect-udim-tiles">Detect UDIM Tiles<a class="headerlink" href="#detect-udim-tiles" title="Permanent link">&para;</a></h3>
 <p>When enabled, the scanner detects numbered tile sets like <code>1001</code>, <code>1002</code>, <code>1003</code> and groups them as a single UDIM material. Asset Forge then treats that set as one tiled texture input inside the generated material.</p>
 <h2 id="requirements-inference">Requirements Inference<a class="headerlink" href="#requirements-inference" title="Permanent link">&para;</a></h2>
-<p>Required maps are inferred automatically from what the scanner detects in your texture root. If every texture set in your root folder includes a normal map, normal maps become required — and any set missing a normal map will be skipped.</p>
+<p>Required maps are inferred from recognized map-type folders within the texture root, or from detected root-scan textures when no map-type folders are found. This is not a majority or per-set frequency check: a detected map type can become required even if some sets lack it. Sets missing a required map are skipped.</p>
+<p>When manual overrides are active, their map types define the requirements. <strong>Combine Root + Overrides</strong> also includes the root scan's requirements. Use <strong>Dry Run</strong> to inspect the exact required and missing maps before building.</p>
 <p>Base color is always required regardless of what's detected.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -1006,10 +1010,10 @@ normal/
 </div>
 <h2 id="running-a-build">Running a Build<a class="headerlink" href="#running-a-build" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Configure your texture sources and build options, including <strong>Shader</strong>, <strong>Material Preview</strong>, and overwrite behavior.</li>
+<li>Choose the <strong>Material Assets</strong> workflow, set <strong>Texture Source</strong>, and choose a <strong>Thumbnail Shape</strong>. Open <strong>Advanced Settings</strong> for manual texture overrides, keywords, <strong>Shader</strong>, and overwrite behavior.</li>
 <li>Optionally enable <strong>Dry Run</strong> to preview results.</li>
-<li>Click <strong>Make Material Assets</strong>.</li>
-<li>Check the report panel at the top of the sidebar for results.</li>
+<li>Click <strong>Create Material Assets</strong> (or <strong>Plan Material Assets</strong> with Dry Run enabled).</li>
+<li>Check the report panel below the workflow actions for results.</li>
 </ol>
 <p>The report shows how many materials were created, skipped, or overwritten, with expandable details per material, including required maps, missing maps, detected UDIM tiles, and the source path used for each texture input.</p>
 

@@ -843,6 +843,8 @@
 
 <h1 id="object-assets">Object Assets<a class="headerlink" href="#object-assets" title="Permanent link">&para;</a></h1>
 <p>Asset Forge creates generated copies of your objects, marks those copies as Blender assets, and writes their catalog entries automatically. Select what you want to assetize, choose optional transform baking and catalog organization, and run it in one click.</p>
+<p>Choose the <strong>Objects &amp; Assemblies</strong> workflow. <strong>Quick Setup</strong> offers two presets: <strong>Objects</strong> enables parent and child outputs in their existing catalogs and disables additional root assemblies; <strong>Assemblies</strong> groups parent hierarchies while keeping standalone objects individual. Child hierarchies keep their existing grouped export behavior. Presets change only catalog placement, preserving scope, transforms, and preview settings. Manual changes that do not match a preset show as Custom.</p>
+<p>All original transform and catalog-placement controls remain in <strong>Advanced Settings</strong>.</p>
 <h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
 <p>Choose what to mark as assets:</p>
 <ul>
@@ -902,9 +904,9 @@
 <ol>
 <li>Save the <code>.blend</code> file.</li>
 <li>Choose a scope (<strong>Selected Objects</strong>, <strong>Selected Collection</strong>, or <strong>All</strong>).</li>
-<li>Choose optional <strong>Apply Transforms to Asset Copies</strong> settings.</li>
+<li>Open <strong>Advanced Settings</strong> for optional <strong>Apply Transforms to Asset Copies</strong> settings.</li>
 <li>Adjust <strong>Parents</strong>, <strong>Children</strong>, and <strong>Assembly</strong> placement if needed.</li>
-<li>Click <strong>Make Object Assets</strong>.</li>
+<li>Click <strong>Create Object Assets</strong> (or <strong>Plan Object Assets</strong> with Dry Run enabled).</li>
 <li>Check the report panel for results.</li>
 </ol>
 <p>Parent objects can produce two asset results in a single run: an object asset for the parent itself and an assembly collection asset if <strong>Assembly</strong> is enabled.</p>

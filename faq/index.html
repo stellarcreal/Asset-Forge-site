@@ -774,6 +774,10 @@
 <h1 id="faq">FAQ<a class="headerlink" href="#faq" title="Permanent link">&para;</a></h1>
 <h2 id="general">General<a class="headerlink" href="#general" title="Permanent link">&para;</a></h2>
 <details class="question">
+<summary>Where did the original settings go in 1.1.0?</summary>
+<p>Choose <strong>Material Assets</strong>, <strong>Objects &amp; Assemblies</strong>, or <strong>Asset Previews</strong> at the top of the panel, then expand that workflow's <strong>Advanced Settings</strong>. Switching workflows does not reset settings or apply presets.</p>
+</details>
+<details class="question">
 <summary>Does it require a saved .blend file?</summary>
 <p>Yes — Blender needs a saved file to write asset catalogs and output rendered previews. Material builds work without a saved file, but object assets and preview renders require one.</p>
 </details>
@@ -783,16 +787,16 @@
 </details>
 <details class="question">
 <summary>Can I preview changes before applying?</summary>
-<p>Yes. Enable <strong>Dry Run</strong> before any action — material builds, object marking, or preview renders — to see exactly what will happen without changing anything.</p>
+<p>Yes. Enable <strong>Dry Run</strong> before material builds, object asset creation, preview rendering, or clearing custom previews. The action uses a <strong>Plan</strong> label and reports intended asset changes without applying them. The sample <strong>Live Preview</strong> can still refresh as you change settings.</p>
 </details>
 <h2 id="material-assets">Material Assets<a class="headerlink" href="#material-assets" title="Permanent link">&para;</a></h2>
 <details class="question">
 <summary>Can it work without normal maps?</summary>
-<p>Yes. Required maps are inferred from what's detected in your texture root — only base color is always required. If your folders don't contain normal maps, they won't be required.</p>
+<p>Yes. Base color is always required; other requirements come from recognized map-type folders or detected root-scan textures, plus any active manual overrides. A detected type can become required even if some sets lack it. Use <strong>Dry Run</strong> to check the requirements for your current setup.</p>
 </details>
 <details class="question">
 <summary>Does it support UDIMs?</summary>
-<p>Yes. Enable <strong>Detect UDIM Tiles</strong> in Build Options. Tile sets numbered 1001, 1002, 1003 etc. are grouped automatically.</p>
+<p>Yes. Enable <strong>Detect UDIM Tiles</strong> under <strong>Material Assets &gt; Advanced Settings &gt; Build Options</strong>. Tile sets numbered 1001, 1002, 1003 etc. are grouped automatically.</p>
 </details>
 <details class="question">
 <summary>Will it overwrite my existing materials?</summary>
@@ -808,9 +812,17 @@
 </details>
 <details class="question">
 <summary>My textures aren't being detected. What should I check?</summary>
-<p>Open <strong>Texture Naming Keywords</strong> and verify the keywords match your filename conventions. Also check that your textures are inside the Texture Root folder (or its subfolders) and that <strong>Folder Tails</strong> includes any intermediate folder names like <code>maps</code> or <code>textures</code>.</p>
+<p>Open <strong>Material Assets &gt; Advanced Settings &gt; Texture Sources &gt; Texture Naming Keywords</strong> and verify the keywords match your filename conventions. Also check that your textures are inside the Texture Root folder (or its subfolders) and that <strong>Folder Tails</strong> includes any intermediate folder names like <code>maps</code> or <code>textures</code>.</p>
+</details>
+<details class="question">
+<summary>Does Object mapping unwrap my mesh or use triplanar mapping?</summary>
+<p>No. <strong>Mapping &gt; Object</strong> uses local planar coordinates. Use <strong>UV</strong> for existing UV coordinates. These options, <strong>Normal Strength</strong>, and <strong>Bump Strength</strong> are under <strong>Advanced Settings &gt; Build Options</strong> and affect newly built or updated materials. Flat thumbnails show the base-color image, not normal or bump detail.</p>
 </details>
 <h2 id="object-assets">Object Assets<a class="headerlink" href="#object-assets" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>What do the Objects and Assemblies quick setups change?</summary>
+<p>They change catalog placement only. <strong>Objects</strong> enables parent and child outputs in their existing catalogs and disables additional root assemblies. <strong>Assemblies</strong> groups parent hierarchies while keeping standalone objects individual. Neither preset changes scope, transforms, or preview settings.</p>
+</details>
 <details class="question">
 <summary>Where are asset catalogs saved?</summary>
 <p>In Blender's asset catalog system, which is stored alongside the <code>.blend</code> file. The file must be saved before catalogs can be written.</p>
@@ -820,6 +832,26 @@
 <p>They control where parent objects, immediate child export roots, and assembly collections are placed in the catalog tree. When <strong>Children</strong> is enabled, Asset Forge promotes only the immediate children of each in-scope root to child export roots, and child roots with descendants export as assemblies instead of turning every deeper descendant into a separate child asset. Use <strong>Dry Run</strong> to preview the structure.</p>
 </details>
 <h2 id="preview-renders">Preview Renders<a class="headerlink" href="#preview-renders" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Can I combine a backdrop with HDRI lighting?</summary>
+<p>Yes. The <strong>Backdrop</strong> and <strong>HDRI</strong> pickers are independent. HDRIs provide lighting and reflections in Eevee but stay hidden from the camera, while the selected backdrop remains visible. Choosing an HDRI selects Eevee; Quick uses approximate Workbench lighting instead.</p>
+</details>
+<details class="question">
+<summary>Why is the Empty thumbnail blank?</summary>
+<p>It is intentional. <strong>Empty</strong> removes all backdrop geometry and enables a transparent background. Other thumbnails illustrate shape only; their decorative colors and patterns are not used in the render. Set backdrop color and roughness under <strong>Advanced Settings &gt; Preview Options</strong>.</p>
+</details>
+<details class="question">
+<summary>Do I need to resize or rotate the backdrop for each asset?</summary>
+<p>No manual size setup is needed: the temporary studio fits each asset's evaluated bounding box, including modifiers and assembly meshes. Backdrops remain aligned with the scene axes rather than rotating with the camera. An open-side view may expose transparency instead of a wall; see <a href="../documentation/preview-renders/#transparent-background">backdrop placement</a>.</p>
+</details>
+<details class="question">
+<summary>Why does Match Camera not reproduce my exact scene framing?</summary>
+<p><strong>Match Camera</strong> and <strong>Match View</strong> copy angle, projection, and lens while retaining automatic asset framing. They do not copy camera position, shift, crop, or orthographic scale, and do not move the source camera.</p>
+</details>
+<details class="question">
+<summary>Why do edits to my scene World not appear immediately?</summary>
+<p>With <strong>Advanced Settings &gt; Environment &gt; Light Source &gt; Current World</strong>, click <strong>Refresh Preview</strong> after editing World nodes. This mode uses the active scene World in Eevee without adding rig lights or editing the original World.</p>
+</details>
 <details class="question">
 <summary>Does it work with Cycles?</summary>
 <p>Preview renders use either <strong>Quick</strong> (Workbench-based) or <strong>Eevee</strong>. Cycles is not currently supported as a preview render engine.</p>

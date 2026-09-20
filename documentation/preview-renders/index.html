@@ -478,9 +478,7 @@
           <li class="md-nav__item">
   <a href="#lighting-type" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Lighting Type
-      
+        Light Source
     </span>
   </a>
   
@@ -566,9 +564,7 @@
         <li class="md-nav__item">
   <a href="#setup-preview" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Setup Preview
-      
+        Live Preview
     </span>
   </a>
   
@@ -640,7 +636,7 @@
   <a href="#collection-catalogue" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Collection / Catalogue
+        Collection / Catalog
       
     </span>
   </a>
@@ -650,9 +646,7 @@
           <li class="md-nav__item">
   <a href="#all" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        All
-      
+        All Assets
     </span>
   </a>
   
@@ -666,9 +660,7 @@
         <li class="md-nav__item">
   <a href="#clear-asset-previews" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Clear Asset Previews
-      
+        Clear Selected Previews
     </span>
   </a>
   
@@ -869,9 +861,7 @@
           <li class="md-nav__item">
   <a href="#lighting-type" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Lighting Type
-      
+        Light Source
     </span>
   </a>
   
@@ -957,9 +947,7 @@
         <li class="md-nav__item">
   <a href="#setup-preview" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Setup Preview
-      
+        Live Preview
     </span>
   </a>
   
@@ -1031,7 +1019,7 @@
   <a href="#collection-catalogue" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Collection / Catalogue
+        Collection / Catalog
       
     </span>
   </a>
@@ -1041,9 +1029,7 @@
           <li class="md-nav__item">
   <a href="#all" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        All
-      
+        All Assets
     </span>
   </a>
   
@@ -1057,9 +1043,7 @@
         <li class="md-nav__item">
   <a href="#clear-asset-previews" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Clear Asset Previews
-      
+        Clear Selected Previews
     </span>
   </a>
   
@@ -1087,30 +1071,39 @@
 
 <h1 id="preview-renders">Preview Renders<a class="headerlink" href="#preview-renders" title="Permanent link">&para;</a></h1>
 <p>Asset Forge renders custom asset preview thumbnails with full control over camera, lighting, thumbnail size, and selection scope. Inspect the setup before committing, then batch render in Quick or Eevee mode.</p>
+<p>Choose the <strong>Asset Previews</strong> workflow. The <strong>Backdrop</strong> thumbnail picker opens a gallery of <strong>L</strong>, <strong>L Soft</strong>, <strong>L 135°</strong>, <strong>C</strong>, <strong>Dual Wall</strong>, <strong>Plane</strong>, and <strong>Empty</strong>. The dotted, blue-toned illustrations show backdrop geometry; their colors and patterns are not applied to your render. Shape choices preserve lighting, colors, render mode, camera, thumbnail size, scope, and sample mesh. <strong>Empty</strong> intentionally has a blank thumbnail: it removes all backdrop geometry and enables transparent background. The backdrop selection describes geometry only, independently of lighting and transparency.</p>
+<p>The always-visible <strong>HDRI</strong> thumbnail picker sits beside Backdrop, with no enable toggle. New settings default to Eevee and a Blender-supplied HDRI. Choosing an image uses HDRI lighting in Eevee without changing the backdrop, floor, or transparency preference. HDRIs illuminate the subject and appear in reflections, but never appear as the image background.</p>
+<p><strong>Live Preview</strong> remains visible in the workflow, with camera presets and projection buttons underneath. <strong>Advanced Settings</strong> contains <strong>Environment</strong>, <strong>Camera</strong>, <strong>Preview Options</strong>, and <strong>Preview Maintenance</strong>. Built-in backdrop shapes are included in normal Asset Forge; saving custom scene presets is not part of this version.</p>
 <p>Rendered preview jobs require a saved <code>.blend</code> file and at least one open <strong>3D Viewport</strong>. Output images are written to an <code>mma_thumbs</code> folder next to the saved file before they are assigned back to the asset previews.</p>
 <h2 id="environment-setup">Environment Setup<a class="headerlink" href="#environment-setup" title="Permanent link">&para;</a></h2>
-<h3 id="lighting-type">Lighting Type<a class="headerlink" href="#lighting-type" title="Permanent link">&para;</a></h3>
+<h3 id="lighting-type">Light Source<a class="headerlink" href="#lighting-type" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>HDRI</strong> — Uses an environment image from the <strong>World Images</strong> folder for image-based lighting.</li>
 <li><strong>Sun</strong> — Uses a directional sun light with configurable strength, softness, rotation, and elevation.</li>
 <li><strong>Area</strong> — Uses a softer studio-style area light with configurable distance and size.</li>
 <li><strong>Point</strong> — Uses an omni-directional point light with configurable distance and shadow radius.</li>
+<li><strong>Current World</strong> — Uses the active scene's World unchanged and selects Eevee, without adding extra lights. Click <strong>Refresh Preview</strong> after editing the World's nodes. If no World is assigned, choose another light source or add a World first.</li>
 </ul>
 <h3 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h3>
-<p>Configure the background used for preview renders. HDRI mode uses the selected environment image with <strong>World Rotation</strong> for orientation and <strong>World Strength</strong> for brightness. Sun, Area, and Point lighting use a solid <strong>Background Color</strong>.</p>
+<p>HDRI lighting uses the selected environment image with <strong>World Rotation</strong> for orientation and <strong>World Strength</strong> for brightness. The HDRI is always hidden from the camera, including when older settings stored an opaque background. These controls and the <strong>World Images</strong> folder remain under <strong>Advanced Settings &gt; Environment</strong>, together with alternative light sources. Sun, Area, and Point can use a solid <strong>Background Color</strong>. The source scene World is never edited.</p>
 <h3 id="transparent-background">Transparent Background<a class="headerlink" href="#transparent-background" title="Permanent link">&para;</a></h3>
-<p>Enable transparent background for setup previews when you want the object rendered without a visible world behind it.</p>
+<p>With HDRI lighting, the world is always transparent to the camera while lighting and reflections remain active; selected backdrop geometry remains visible. <strong>Transparent Background</strong> remains available for other light sources and affects both live and final previews. Choose <strong>Empty</strong> for transparency with no studio geometry. Changing HDRI images, rotation, or brightness never changes the backdrop selection.</p>
+<p>Under <strong>Advanced Settings &gt; Preview Options</strong>, <strong>Include Floor</strong> enables the selected backdrop. <strong>Backdrop</strong> offers the same six geometry choices, with separate color and roughness controls. The gallery stays synchronized with these options. The temporary backdrop fits each asset without moving it and is removed after rendering. Shapes and Empty work in both Quick and Eevee.</p>
+<p>Backdrops stay aligned with the scene axes and do not rotate to face the camera. The rear wall is on the +Y side; Dual Wall adds a second wall on +X. Changing camera angle or projection changes your view of the fixed backdrop, not its orientation.</p>
+<p>Studio dimensions come from the evaluated world-space bounding box, including modifiers and all rendered meshes in an assembly. Width, depth clearance, height, and curve radius fit proportionally rather than using fixed metre measurements. Flat or thin assets get a small minimum relative to their own size. The floor meets the asset's lowest point. Camera framing can expand floor/wall coverage and moves enclosing walls or ceilings beyond the camera to avoid blocking the asset. Looking out of an open side reveals transparency with HDRI lighting, or the configured world background with other light sources when transparency is disabled. The source asset and camera settings are not moved or edited.</p>
+<p>The temporary preview camera also adapts its clipping range for tiny and large assets, avoiding cut-off geometry and depth-buffer artifacts. Your saved Clip Min/Max preferences and source scene camera remain unchanged.</p>
 <h3 id="thumbnail-size">Thumbnail Size<a class="headerlink" href="#thumbnail-size" title="Permanent link">&para;</a></h3>
-<p>Use <strong>Thumbnail Size</strong> to pick a square preview resolution. Presets run from <code>32p</code> through <code>1024p</code>, and <strong>Custom</strong> lets you type your own pixel size.</p>
+<p>Use <strong>Size</strong> to pick a square preview resolution. Presets run from <code>32p</code> through <code>1024p</code>, and <strong>Custom</strong> lets you type your own pixel size.</p>
 <h2 id="camera-setup">Camera Setup<a class="headerlink" href="#camera-setup" title="Permanent link">&para;</a></h2>
 <h3 id="projection">Projection<a class="headerlink" href="#projection" title="Permanent link">&para;</a></h3>
 <p>Choose the camera projection type for preview renders. <strong>Perspective</strong> gives a more photographic look and uses focal length, while <strong>Orthographic</strong> removes perspective distortion for flatter catalogue-style thumbnails.</p>
 <h3 id="padding">Padding<a class="headerlink" href="#padding" title="Permanent link">&para;</a></h3>
 <p><strong>Edge Padding (%)</strong> controls framing. Positive values add more empty border, while negative values tighten the frame and can crop the object.</p>
 <h3 id="camera-angle-presets">Camera Angle Presets<a class="headerlink" href="#camera-angle-presets" title="Permanent link">&para;</a></h3>
-<p>Use <strong>Camera Preset</strong> for quick views like <strong>Isometric</strong>, <strong>Front</strong>, <strong>Side</strong>, <strong>Top</strong>, and <strong>3/4</strong>, then fine-tune with <strong>Camera Rotation</strong>, <strong>Focal Length</strong>, and clip distances if needed.</p>
-<h2 id="setup-preview">Setup Preview<a class="headerlink" href="#setup-preview" title="Permanent link">&para;</a></h2>
-<p>Setup preview lets you inspect the camera and lighting rig before committing to a full render. You can choose the sample <strong>Preview Mesh</strong> (Monkey, Cube, UV Sphere, Icosphere, Cylinder, Cone, or Torus), optionally enable <strong>Include Floor</strong>, and toggle <strong>Transparent Background</strong>.</p>
+<p>Use the <strong>Camera Presets</strong> buttons for <strong>Isometric</strong>, <strong>Front</strong>, <strong>Side</strong>, <strong>Top</strong>, and <strong>3/4</strong>, then fine-tune <strong>Camera Rotation</strong>, <strong>Focal Length</strong>, and clip distances under <strong>Advanced Settings &gt; Camera</strong>. Both locations use the same preset controls. Manual rotation that no longer matches a preset shows as Custom, with no preset highlighted. Presets preserve your projection choice.</p>
+<p><strong>Match View</strong> copies the angle, projection, and lens from the first available 3D Viewport. <strong>Match Camera</strong> uses the active scene camera, including its world-space orientation. These actions do not move the source camera. Each asset is still automatically framed: camera position, shift, crop, and orthographic scale are not copied. Missing sources or unsupported panoramic cameras produce a warning without changing settings.</p>
+<h2 id="setup-preview">Live Preview<a class="headerlink" href="#setup-preview" title="Permanent link">&para;</a></h2>
+<p>The visible <strong>Live Preview</strong> window lets you inspect the camera and lighting rig before committing to a full render. Under <strong>Advanced Settings &gt; Preview Options</strong>, choose the sample <strong>Preview Mesh</strong> (Monkey, Cube, UV Sphere, Icosphere, Cylinder, Cone, or Torus), optionally enable <strong>Include Floor</strong>, and adjust backdrop color and roughness. HDRI lighting stays hidden from the camera; other light sources offer <strong>Transparent Background</strong>.</p>
 <ol>
 <li>Configure your environment and camera settings.</li>
 <li>Wait briefly for Asset Forge to generate the sample preview automatically.</li>
@@ -1123,7 +1116,7 @@
 </div>
 <h2 id="render-modes">Render Modes<a class="headerlink" href="#render-modes" title="Permanent link">&para;</a></h2>
 <h3 id="quick">Quick<a class="headerlink" href="#quick" title="Permanent link">&para;</a></h3>
-<p>A fast Workbench-based render path. Produces approximate previews in minimal time. Best for bulk operations where speed matters more than visual fidelity.</p>
+<p>A fast Workbench-based render path with approximate lighting. All backdrop shapes and Empty are supported, but HDRI lighting, custom lights, and Current World are not reproduced. Choosing an HDRI selects Eevee; switching back to Quick shows a reminder. HDRIs remain hidden from the camera in either mode.</p>
 <h3 id="eevee">Eevee<a class="headerlink" href="#eevee" title="Permanent link">&para;</a></h3>
 <p>A full Eevee render using the add-on's render rig. Produces higher quality previews with proper lighting, shadows, and materials.</p>
 <ul>
@@ -1131,18 +1124,19 @@
 <li>Takes longer than Quick, especially for large batches.</li>
 </ul>
 <h2 id="batch-scope">Batch Scope<a class="headerlink" href="#batch-scope" title="Permanent link">&para;</a></h2>
+<p>Choose a target in the <strong>Scope</strong> dropdown, then press <strong>Render Previews</strong> (or <strong>Plan Previews</strong> with Dry Run enabled). Changing the scope does not start an action. <strong>Source</strong> is enabled only for <strong>Selected</strong>; Collection / Catalog and All Assets do not use it.</p>
 <h3 id="selected">Selected<a class="headerlink" href="#selected" title="Permanent link">&para;</a></h3>
 <p>Render previews for the currently selected assets. When <strong>Selected</strong> is active, choose whether the targets come from:</p>
 <ul>
-<li><strong>Outliner / Viewport</strong> — Uses the current object selection. <strong>Quick Preview</strong> expects selected objects that are already asset-marked, while <strong>Eevee</strong> can render the current selection directly before the preview is attached to the datablock.</li>
+<li><strong>Outliner / Viewport</strong> — Uses the current object selection. <strong>Quick</strong> expects selected objects that are already asset-marked, while <strong>Eevee</strong> can render the current selection directly before the preview is attached to the datablock.</li>
 <li><strong>Asset Browser</strong> — Uses the current local asset selection in the Asset Browser.</li>
 </ul>
-<h3 id="collection-catalogue">Collection / Catalogue<a class="headerlink" href="#collection-catalogue" title="Permanent link">&para;</a></h3>
+<h3 id="collection-catalogue">Collection / Catalog<a class="headerlink" href="#collection-catalogue" title="Permanent link">&para;</a></h3>
 <p>Render previews for all assets in the active asset catalogue. If Asset Forge cannot resolve a current catalogue selection, it falls back to the active collection.</p>
-<h3 id="all">All<a class="headerlink" href="#all" title="Permanent link">&para;</a></h3>
+<h3 id="all">All Assets<a class="headerlink" href="#all" title="Permanent link">&para;</a></h3>
 <p>Render previews for every asset-marked object and collection in the current file.</p>
-<h2 id="clear-asset-previews">Clear Asset Previews<a class="headerlink" href="#clear-asset-previews" title="Permanent link">&para;</a></h2>
-<p>Removes custom preview images from the currently selected local assets in the Asset Browser, reverting them to Blender's default auto-generated previews.</p>
+<h2 id="clear-asset-previews">Clear Selected Previews<a class="headerlink" href="#clear-asset-previews" title="Permanent link">&para;</a></h2>
+<p>Use <strong>Advanced Settings &gt; Preview Maintenance &gt; Clear Selected Previews</strong> to remove custom preview images from the selected local assets in the Asset Browser. This always uses the Asset Browser selection, independently of render Scope and Source. With <strong>Dry Run</strong> enabled, the action becomes <strong>Plan Preview Clearing</strong> and reports <strong>CLEAR</strong> targets without changing previews. Real clearing reports <strong>CLEARED</strong>, <strong>SKIPPED</strong>, or <strong>FAILED</strong> results.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>Use <strong>Dry Run</strong> before batch rendering to check the render setup and identify obviously unsupported targets. After the real preview job finishes, the report is replaced with actual <strong>REFRESHED</strong>, <strong>RENDERED</strong>, <strong>FAILED</strong>, or <strong>SKIPPED</strong> results. Expand <strong>Issues</strong> and select a failed asset to see the runtime error reason.</p>

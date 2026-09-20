@@ -843,21 +843,21 @@
 <h2 id="no-previews-are-rendered">No previews are rendered<a class="headerlink" href="#no-previews-are-rendered" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Save the <code>.blend</code> file first.</strong> Rendered previews require a saved file for output.</li>
-<li><strong>Check the environment image.</strong> If HDRI lighting is enabled, verify the selected environment image still exists in the configured <strong>World Images</strong> folder.</li>
+<li><strong>Check the environment image.</strong> When using HDRI lighting, verify the selected image still exists in <strong>Advanced Settings &gt; Environment &gt; World Images</strong>. If the HDRI gallery is empty, check its folder; Blender's included HDRIs are used by default.</li>
 <li><strong>Open a 3D Viewport.</strong> Preview rendering requires at least one 3D Viewport to be open so Blender can frame and render the target.</li>
-<li><strong>Verify assets are marked.</strong> Custom rendered previews require the target objects or collections to already be marked as assets. Mark them first using the Object Assets section.</li>
+<li><strong>Verify assets are marked.</strong> Mark the objects or collections as assets first using <strong>Objects &amp; Assemblies</strong>, then confirm <strong>Asset Previews &gt; Scope</strong> and, for Selected, <strong>Source</strong> target the intended assets.</li>
 <li><strong>Check the report panel.</strong> Expand <strong>Issues</strong> for specific error messages.</li>
 </ul>
 <h2 id="materials-are-skipped">Materials are skipped<a class="headerlink" href="#materials-are-skipped" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Missing base color.</strong> Every texture set needs at least a base color map. Check that your base color files match the expected naming keywords.</li>
-<li><strong>Requirements inference.</strong> The scanner infers required maps from what it detects across all sets. If most sets include normal maps, any set missing a normal map will be skipped. Use <strong>Dry Run</strong> to see which maps are required and which sets are being skipped.</li>
+<li><strong>Requirements inference.</strong> Requirements come from recognized map-type folders, or detected root-scan textures when no map-type folders are found; they are not based on a majority of sets. Enabled overrides also affect the requirements. Use <strong>Dry Run</strong> to see which maps are required and why each set is skipped.</li>
 <li><strong>Combine Root + Overrides.</strong> When enabled, this merges requirements from both sources — which can make more map types required than intended. Try disabling it if too many sets are being skipped.</li>
 <li><strong>Check the report.</strong> The report panel shows the exact skip reason for each material.</li>
 </ul>
 <h2 id="textures-not-detected">Textures not detected<a class="headerlink" href="#textures-not-detected" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Check naming conventions.</strong> The scanner matches by keywords in the filename. Open <strong>Texture Naming Keywords</strong> to see the current keywords and add yours if needed.</li>
+<li><strong>Check naming conventions.</strong> The scanner matches by keywords in the filename. Open <strong>Material Assets &gt; Advanced Settings &gt; Texture Sources &gt; Texture Naming Keywords</strong> to see the current keywords and add yours if needed.</li>
 <li><strong>Check folder structure.</strong> Make sure your textures are inside the Texture Root folder or its subfolders.</li>
 <li><strong>Folder tail keywords.</strong> If your textures are inside a subfolder like <code>maps/</code> or <code>textures/</code>, make sure that folder name is listed in <strong>Folder Tails</strong>.</li>
 <li><strong>File format.</strong> Verify your texture files are in a format Blender supports (PNG, JPEG, TIFF, EXR, etc.).</li>
@@ -877,7 +877,7 @@
 </ul>
 <h2 id="udim-tiles-not-grouped">UDIM tiles not grouped<a class="headerlink" href="#udim-tiles-not-grouped" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Enable UDIM detection.</strong> Make sure <strong>Detect UDIM Tiles</strong> is enabled in Build Options.</li>
+<li><strong>Enable UDIM detection.</strong> Make sure <strong>Detect UDIM Tiles</strong> is enabled in <strong>Material Assets &gt; Advanced Settings &gt; Build Options</strong>.</li>
 <li><strong>Check numbering.</strong> UDIM tiles must use the standard <code>1001</code>, <code>1002</code>, <code>1003</code> numbering pattern in the filename.</li>
 <li><strong>Check separators.</strong> The tile number should be separated from the base name by a dot, underscore, or hyphen (e.g., <code>wall_basecolor.1001.png</code> or <code>wall_basecolor_1001.png</code>).</li>
 </ul>

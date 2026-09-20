@@ -832,31 +832,31 @@
 <h1 id="getting-started">Getting Started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h1>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Download the release <code>.zip</code> from Superhive.</li>
+<li>Download the release <code>.zip</code> from your Superhive or itch.io purchase page.</li>
 <li>In Blender, open <strong>Edit &gt; Preferences</strong>.</li>
 <li>In <strong>Get Extensions</strong> or <strong>Add-ons</strong>, open the menu and click <strong>Install from Disk...</strong></li>
 <li>Select the downloaded <code>.zip</code>.</li>
 <li>Enable <strong>Asset Forge</strong>.</li>
 </ol>
+<p><strong>Updating an existing installation:</strong> save your Blender work, then use <strong>Install from Disk...</strong> to select the newer release ZIP. Keep the ZIP intact. Restart Blender after installation so the updated add-on code is loaded, and confirm Asset Forge is enabled.</p>
 <p>The add-on appears in the <strong>Asset Browser</strong> sidebar under the <strong>Asset Forge</strong> tab. If you don't see the sidebar, press <span class="keys"><kbd class="key-n">N</kbd></span> in the Asset Browser to toggle it.</p>
 <h2 id="where-it-appears">Where It Appears<a class="headerlink" href="#where-it-appears" title="Permanent link">&para;</a></h2>
 <p>Asset Forge lives entirely in the Asset Browser sidebar. Open any Asset Browser area and look for the <strong>Asset Forge</strong> tab on the right side.</p>
-<p>The panel is organized into sections:</p>
+<p>Choose a workflow at the top of the panel. Switching workflows does not reset your settings:</p>
 <ul>
-<li><strong>Reports</strong> — Dry run toggle and action results (top)</li>
-<li><strong>Material Assets</strong> — Texture sources, build options, Make Material Assets</li>
-<li><strong>Object Assets</strong> — Scope, hierarchy controls, Make Object Assets</li>
-<li><strong>Preview Setup</strong> — Environment, camera, setup preview</li>
-<li><strong>Render Preview</strong> — Quick and Eevee rendering with batch controls</li>
+<li><strong>Material Assets</strong> — Texture Source, Thumbnail Shape, and Create Material Assets</li>
+<li><strong>Objects &amp; Assemblies</strong> — Quick Setup presets, Scope, and Create Object Assets</li>
+<li><strong>Asset Previews</strong> — Quick/Eevee mode, Live Preview, camera presets, Scope, and Render Previews</li>
 </ul>
+<p>Each workflow keeps its original controls under <strong>Advanced Settings</strong>. The <strong>Dry Run</strong> checkbox sits immediately above the main action, and the report appears below the workflow actions.</p>
 <h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
 <h3 id="building-material-assets">Building Material Assets<a class="headerlink" href="#building-material-assets" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Open the Asset Browser and expand the <strong>Asset Forge</strong> panel.</li>
-<li>In <strong>Texture Sources</strong>, set your <strong>Texture Root</strong> folder or enable manual folder overrides for specific map types.</li>
-<li>Expand <strong>Texture Naming Keywords</strong> if your textures use non-standard naming conventions.</li>
-<li>In <strong>Build Options</strong>, choose a <strong>Shader</strong> (Principled BSDF or Diffuse), a <strong>Material Preview</strong> shape, and an <strong>Overwrite Policy</strong>.</li>
-<li>Click <strong>Make Material Assets</strong>.</li>
+<li>Choose <strong>Material Assets</strong>, set your folder under <strong>Texture Source</strong>, and choose a <strong>Thumbnail Shape</strong>.</li>
+<li>Open <strong>Advanced Settings &gt; Texture Sources</strong> for manual folder overrides and <strong>Texture Naming Keywords</strong>.</li>
+<li>In <strong>Advanced Settings &gt; Build Options</strong>, choose a <strong>Shader</strong> (Principled BSDF or Diffuse) and an <strong>Overwrite Policy</strong>.</li>
+<li>Click <strong>Create Material Assets</strong> (or <strong>Plan Material Assets</strong> with Dry Run enabled).</li>
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -865,18 +865,21 @@
 <h3 id="creating-object-assets">Creating Object Assets<a class="headerlink" href="#creating-object-assets" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Save the <code>.blend</code> file.</li>
-<li>In the <strong>Object Assets</strong> section, choose a scope: <strong>Selected Objects</strong>, <strong>Selected Collection</strong>, or <strong>All</strong>.</li>
-<li>Under <strong>Apply Transforms to Asset Copies</strong>, keep <strong>None</strong> enabled or choose <strong>Location</strong>, <strong>Rotation</strong>, and/or <strong>Scale</strong> to bake those components into the generated copies.</li>
+<li>Choose <strong>Objects &amp; Assemblies</strong>, optionally apply an <strong>Objects</strong> or <strong>Assemblies</strong> Quick Setup, and select a scope: <strong>Selected Objects</strong>, <strong>Selected Collection</strong>, or <strong>All</strong>.</li>
+<li>In <strong>Advanced Settings &gt; Apply Transforms to Asset Copies</strong>, keep <strong>None</strong> enabled or choose <strong>Location</strong>, <strong>Rotation</strong>, and/or <strong>Scale</strong> to bake those components into the generated copies.</li>
 <li>Adjust <strong>Parents</strong>, <strong>Children</strong>, and <strong>Assembly</strong> placement if you need specific catalog organization.</li>
-<li>Click <strong>Make Object Assets</strong>.</li>
+<li>Click <strong>Create Object Assets</strong> (or <strong>Plan Object Assets</strong> with Dry Run enabled).</li>
 </ol>
 <h3 id="rendering-previews">Rendering Previews<a class="headerlink" href="#rendering-previews" title="Permanent link">&para;</a></h3>
 <ol>
-<li>In <strong>Preview Setup</strong>, configure your <strong>Environment</strong> (lighting type, HDRI, background) and <strong>Camera</strong> (projection, padding).</li>
-<li>Wait briefly for the setup preview to update automatically, then inspect the camera and lighting rig.</li>
-<li>In <strong>Render Preview</strong>, choose <strong>Quick</strong> (fast Workbench-based) or <strong>Eevee</strong> (full render).</li>
-<li>Choose whether <strong>Selected</strong> reads from the <strong>Outliner / Viewport</strong> or the <strong>Asset Browser</strong>.</li>
-<li>Pick a batch scope (Selected, Collection/Catalogue, or All) and render.</li>
+<li>Choose <strong>Asset Previews</strong>, then <strong>Quick</strong> (fast Workbench-based) or <strong>Eevee</strong> (full render).</li>
+<li>Choose a shape from the <strong>Backdrop</strong> thumbnail gallery: L, L Soft, L 135°, C, Dual Wall, or Plane. The illustrations show shape, not the color or pattern used in your render. <strong>Empty</strong> has a blank thumbnail, removes the backdrop, and enables transparency.</li>
+<li>Choose lighting from the adjacent <strong>HDRI</strong> picker. It uses Blender's included images by default and selects Eevee. HDRIs provide lighting and reflections without appearing as the background; changing the HDRI does not change your backdrop. Quick mode uses approximate Workbench lighting instead.</li>
+<li>Use camera presets, <strong>Perspective / Orthographic</strong>, <strong>Match View</strong>, or <strong>Match Camera</strong> below <strong>Live Preview</strong>. Matching copies the angle, projection, and lens while keeping automatic asset framing.</li>
+<li>Fine-tune lighting under <strong>Advanced Settings &gt; Environment</strong>, including <strong>Light Source &gt; Current World</strong> for your scene's existing world lighting. <strong>Preview Options</strong> contains floor/backdrop and transparency settings shared by live and final previews.</li>
+<li>Wait briefly for <strong>Live Preview</strong> to refresh, then inspect the result.</li>
+<li>Choose the thumbnail <strong>Size</strong> and a <strong>Scope</strong>: <strong>Selected</strong>, <strong>Collection / Catalog</strong>, or <strong>All Assets</strong>. For Selected, set <strong>Source</strong> to <strong>Outliner / Viewport</strong> or <strong>Asset Browser</strong>.</li>
+<li>Click <strong>Render Previews</strong> (or <strong>Plan Previews</strong> with Dry Run enabled). Choosing a scope does not start a render.</li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -886,7 +889,7 @@
 <ul>
 <li><strong>Save your <code>.blend</code> first.</strong> Object asset catalog writing and rendered previews both require a saved file.</li>
 <li><strong>Start with Dry Run.</strong> Enable it before your first material build to see what the scanner finds without committing.</li>
-<li><strong>Check the report panel.</strong> After every action, the report at the top of the panel shows what happened - expand <strong>Selected Report</strong> or <strong>Issues</strong> for details.</li>
+<li><strong>Check the report panel.</strong> After every action, the report below the workflow actions shows what happened - expand <strong>Selected Report</strong> or <strong>Issues</strong> for details.</li>
 <li><strong>Most texture packs just work.</strong> The scanner uses common PBR naming conventions by default. Only adjust keywords if your textures aren't being detected.</li>
 </ul>
 
