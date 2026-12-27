@@ -595,12 +595,12 @@
   <a href="#requirements-inference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Requirements Inference
+        Required Maps
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Requirements Inference">
+    <nav class="md-nav" aria-label="Required Maps">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -819,12 +819,12 @@
   <a href="#requirements-inference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Requirements Inference
+        Required Maps
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Requirements Inference">
+    <nav class="md-nav" aria-label="Required Maps">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -871,8 +871,8 @@
 <li>Traverses the root folder and its subfolders recursively.</li>
 <li>Identifies image files by their extension.</li>
 <li>Matches each image to a map type based on keywords in the filename or parent folder name.</li>
-<li>Groups images by their base name (the part before the map type suffix).</li>
-<li>Creates one material per group, connecting each map to the appropriate shader input.</li>
+<li>Groups images by their base name (the part before the map type suffix). Files named only after their map use their folder name instead.</li>
+<li>Creates one material per group that has a base color map, connecting each map it found to the appropriate shader input.</li>
 </ol>
 <h2 id="supported-map-types">Supported Map Types<a class="headerlink" href="#supported-map-types" title="Permanent link">&para;</a></h2>
 <table>
@@ -886,12 +886,12 @@
 <tbody>
 <tr>
 <td><strong>Base Color</strong></td>
-<td><code>basecolor</code>, <code>base_color</code>, <code>base-colour</code>, <code>base_colour</code>, <code>basecolour</code>, <code>albedo</code>, <code>diffuse</code>, <code>color</code>, <code>colour</code>, <code>col</code></td>
+<td><code>basecolor</code>, <code>base_color</code>, <code>base-colour</code>, <code>base_colour</code>, <code>basecolour</code>, <code>albedo</code>, <code>diffuse</code>, <code>diff</code>, <code>color</code>, <code>colour</code>, <code>col</code></td>
 <td>Base Color</td>
 </tr>
 <tr>
 <td><strong>Normal</strong></td>
-<td><code>normalgl</code>, <code>normal_gl</code>, <code>normaldx</code>, <code>normal_dx</code>, <code>normal</code>, <code>nrm</code>, <code>nor</code></td>
+<td><code>normalgl</code>, <code>normal_gl</code>, <code>normaldx</code>, <code>normal_dx</code>, <code>nor_gl</code>, <code>nor_dx</code>, <code>normal</code>, <code>nrm16</code>, <code>nrm</code>, <code>nor</code></td>
 <td>Normal Map</td>
 </tr>
 <tr>
@@ -906,7 +906,7 @@
 </tr>
 <tr>
 <td><strong>Height</strong></td>
-<td><code>displacement</code>, <code>height</code>, <code>bump</code>, <code>disp</code></td>
+<td><code>displacement</code>, <code>height</code>, <code>bump</code>, <code>disp16</code>, <code>disp</code></td>
 <td>Bump / Height</td>
 </tr>
 <tr>
@@ -919,8 +919,10 @@
 <h2 id="naming-keywords">Naming Keywords<a class="headerlink" href="#naming-keywords" title="Permanent link">&para;</a></h2>
 <p>The scanner matches map types by looking for keywords in the filename. These keywords are fully customizable in the <strong>Texture Naming Keywords</strong> section of the panel.</p>
 <p>Each map type has its own keyword list. Keywords are matched case-insensitively against the filename (without extension).</p>
+<p>A download size after the map name, such as <code>_2k</code> or <code>_4K</code>, is ignored. Names from Poly Haven (<code>brick_wall_diff_2k.jpg</code>), Poliigon (<code>Bricks001_COL_4K_METALNESS.jpg</code>), ambientCG, and Megascans are recognized with the default keywords. If a map comes in several of these sizes, the largest is used.</p>
+<p>When a set has both OpenGL and DirectX normal maps, the OpenGL one is used. DirectX normal maps are not converted, so surface detail can look inverted if a set only has that version. Packed maps (ORM, ARM) and ambient occlusion, gloss, and specular maps are not used.</p>
 <h3 id="folder-tails">Folder Tails<a class="headerlink" href="#folder-tails" title="Permanent link">&para;</a></h3>
-<p>Folder tail keywords identify parent folders that should be traversed into rather than treated as material names. Common examples: <code>maps</code>, <code>textures</code>, <code>tex</code>.</p>
+<p>Folder tail keywords identify parent folders that should be traversed into rather than treated as material names. The defaults are <code>maps</code> and <code>textures</code>; add others you use, such as <code>tex</code>.</p>
 <p>If your texture folders are structured like:</p>
 <div class="highlight"><pre><span></span><code>brick_wall/
 ├── maps/
@@ -928,7 +930,7 @@
 │   ├── normal.png
 │   └── roughness.png
 </code></pre></div>
-<p>The <code>maps</code> folder tail ensures the scanner looks inside <code>maps/</code> and attributes the textures to <code>brick_wall</code>.</p>
+<p>The <code>maps</code> folder tail tells the scanner to skip <code>maps/</code> and name the material <code>brick_wall</code>. Size folders such as <code>2K</code> are skipped too.</p>
 <h3 id="customizing-keywords">Customizing Keywords<a class="headerlink" href="#customizing-keywords" title="Permanent link">&para;</a></h3>
 <p>To add or modify keywords:</p>
 <ol>
@@ -951,21 +953,22 @@ wall_normal.1002.png
 wall_normal.1003.png
 </code></pre></div>
 <p>These would be grouped into one <code>wall</code> material with UDIM tile support, using a <code>&lt;UDIM&gt;</code> token path behind the scenes while keeping all detected tiles under one material asset.</p>
-<h2 id="requirements-inference">Requirements Inference<a class="headerlink" href="#requirements-inference" title="Permanent link">&para;</a></h2>
-<p>Required maps are determined automatically:</p>
+<h2 id="requirements-inference">Required Maps<a class="headerlink" href="#requirements-inference" title="Permanent link">&para;</a></h2>
+<p><strong>Base color is always required.</strong> A set without a base color map is never built. By default nothing else is required: other maps are used when they exist, and the report lists the ones a material lacks under <strong>Not found for this material</strong>.</p>
+<p>To skip incomplete sets instead, turn on <strong>Advanced Settings &gt; Texture Sources &gt; Require All Map Types</strong>. Required maps are then determined automatically:</p>
 <ol>
 <li>The scanner first looks for recognized map-type folder names within your texture root.</li>
 <li>If no map-type folders are found, it uses the map types detected in root-scan textures instead.</li>
+<li>If manual overrides are enabled, their map types are required instead of the ones from the texture root.</li>
 <li>Any texture set missing a required map is skipped.</li>
-<li><strong>Base color is always required</strong> — a set without a base color map is never valid.</li>
 </ol>
-<p>Requirements are not based on how often a map appears across sets. A map type can become required even when some sets lack it. Use <strong>Dry Run</strong> to see the required maps and missing inputs for each set.</p>
+<p>These requirements are not based on how often a map appears across sets. With the option on, a map type can become required even when some sets lack it. Use <strong>Dry Run</strong> to see the required maps and missing inputs for each set.</p>
 <h3 id="combine-root-overrides">Combine Root + Overrides<a class="headerlink" href="#combine-root-overrides" title="Permanent link">&para;</a></h3>
-<p>When <strong>Combine Root + Overrides</strong> is enabled, required map types are merged from both the root scan and the enabled manual overrides. When disabled, overrides fully replace the root scan results for their map types.</p>
+<p>This option is available when <strong>Require All Map Types</strong> is on, and only changes which maps are required. When enabled, required map types are merged from both the root scan and the enabled manual overrides. When disabled, only base color and the override map types are required.</p>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
 <p><strong>Combine enabled:</strong> Root detects base color + normal. Override adds roughness. All three become required.</p>
-<p><strong>Combine disabled:</strong> Root detects base color + normal. Override adds roughness. Only base color + roughness are required (root normals are replaced by the override scope).</p>
+<p><strong>Combine disabled:</strong> Root detects base color + normal. Override adds roughness. Only base color + roughness are required. Root normals are still used where they exist.</p>
 </div>
 
 

@@ -522,7 +522,7 @@
   <a href="#requirements-inference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Requirements Inference
+        Required Maps
       
     </span>
   </a>
@@ -891,7 +891,7 @@
   <a href="#requirements-inference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Requirements Inference
+        Required Maps
       
     </span>
   </a>
@@ -948,7 +948,7 @@
 │   ├── metal_plate_metallic.png
 │   └── metal_plate_roughness.png
 </code></pre></div>
-<p>Each subfolder with a valid base color map becomes one material asset.</p>
+<p>Each texture set with a base color map becomes one material asset, using whichever other maps it has. The sets do not need to match: here only <code>brick_wall</code> has a height map and only <code>metal_plate</code> has a metallic map.</p>
 <h3 id="manual-overrides">Manual Overrides<a class="headerlink" href="#manual-overrides" title="Permanent link">&para;</a></h3>
 <p>Enable per-map folder overrides to point any map type at a different directory. This is useful when your maps are organized by type rather than by material:</p>
 <div class="highlight"><pre><span></span><code>base_color/
@@ -958,25 +958,25 @@ normal/
 ├── brick_wall.png
 ├── metal_plate.png
 </code></pre></div>
-<p>When an override is enabled for a map type, it replaces the corresponding result from the Texture Root scan for that map type.</p>
+<p>When an override is enabled for a map type, its files take priority over the ones from the Texture Root scan. A material with no file in the override folder still uses its map from Texture Root.</p>
 <h3 id="combine-root-overrides">Combine Root + Overrides<a class="headerlink" href="#combine-root-overrides" title="Permanent link">&para;</a></h3>
-<p>When enabled, required map types are combined from both the root scan and the enabled overrides. When disabled, overrides fully replace the root scan results for their map types.</p>
+<p>This option is available when <strong>Require All Map Types</strong> is on. When enabled, required map types are combined from both the root scan and the enabled overrides. When disabled, only base color and the override map types are required.</p>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
-<p>With <strong>Combine Root + Overrides</strong> enabled: if your root folder contains base color and normal maps, and you enable a roughness override pointing to a separate folder, all three map types become required.</p>
+<p>With <strong>Require All Map Types</strong> and <strong>Combine Root + Overrides</strong> enabled: if your root folder contains base color and normal maps, and you enable a roughness override pointing to a separate folder, all three map types become required.</p>
 </div>
 <h2 id="texture-naming-keywords">Texture Naming Keywords<a class="headerlink" href="#texture-naming-keywords" title="Permanent link">&para;</a></h2>
-<p>The scanner matches textures by keywords in the filename or parent folder name. Default keywords cover common conventions like <code>basecolor</code>, <code>diffuse</code>, <code>albedo</code> for base color, <code>normal</code>, <code>nrm</code> for normals, etc.</p>
+<p>The scanner matches textures by keywords in the filename or parent folder name. Default keywords cover common conventions like <code>basecolor</code>, <code>diffuse</code>, <code>albedo</code> for base color, <code>normal</code>, <code>nrm</code> for normals, etc. Names from Poly Haven, Poliigon, ambientCG, and Megascans are recognized without changes. See <a href="../texture-detection/#naming-keywords">Naming Keywords</a> for how sizes and normal map versions are handled.</p>
 <p>You can customize keywords for each map type:</p>
 <ul>
-<li><strong>Base Color</strong> — <code>basecolor</code>, <code>base_color</code>, <code>base-colour</code>, <code>base_colour</code>, <code>basecolour</code>, <code>albedo</code>, <code>diffuse</code>, <code>color</code>, <code>colour</code>, <code>col</code></li>
-<li><strong>Normal</strong> — <code>normalgl</code>, <code>normal_gl</code>, <code>normaldx</code>, <code>normal_dx</code>, <code>normal</code>, <code>nrm</code>, <code>nor</code></li>
+<li><strong>Base Color</strong> — <code>basecolor</code>, <code>base_color</code>, <code>base-colour</code>, <code>base_colour</code>, <code>basecolour</code>, <code>albedo</code>, <code>diffuse</code>, <code>diff</code>, <code>color</code>, <code>colour</code>, <code>col</code></li>
+<li><strong>Normal</strong> — <code>normalgl</code>, <code>normal_gl</code>, <code>normaldx</code>, <code>normal_dx</code>, <code>nor_gl</code>, <code>nor_dx</code>, <code>normal</code>, <code>nrm16</code>, <code>nrm</code>, <code>nor</code></li>
 <li><strong>Roughness</strong> — <code>roughness</code>, <code>rough</code>, <code>rgh</code></li>
 <li><strong>Metallic</strong> — <code>metalness</code>, <code>metallic</code>, <code>metal</code></li>
-<li><strong>Height</strong> — <code>displacement</code>, <code>height</code>, <code>bump</code>, <code>disp</code></li>
+<li><strong>Height</strong> — <code>displacement</code>, <code>height</code>, <code>bump</code>, <code>disp16</code>, <code>disp</code></li>
 <li><strong>Alpha</strong> — <code>opacity</code>, <code>alpha</code>, <code>mask</code></li>
 </ul>
-<p><strong>Folder Tails</strong> are shared keywords for parent folder names like <code>maps</code> and <code>textures</code> — folders matching these tails are traversed into rather than treated as material names.</p>
+<p><strong>Folder Tails</strong> are shared keywords for parent folder names like <code>maps</code> and <code>textures</code> — folders matching these tails are traversed into rather than treated as material names. A file named only after its map, such as <code>brick_wall/maps/basecolor.png</code>, becomes part of the <code>brick_wall</code> material.</p>
 <h2 id="build-options">Build Options<a class="headerlink" href="#build-options" title="Permanent link">&para;</a></h2>
 <h3 id="shader-choice">Shader Choice<a class="headerlink" href="#shader-choice" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1000,10 +1000,10 @@ normal/
 </div>
 <h3 id="detect-udim-tiles">Detect UDIM Tiles<a class="headerlink" href="#detect-udim-tiles" title="Permanent link">&para;</a></h3>
 <p>When enabled, the scanner detects numbered tile sets like <code>1001</code>, <code>1002</code>, <code>1003</code> and groups them as a single UDIM material. Asset Forge then treats that set as one tiled texture input inside the generated material.</p>
-<h2 id="requirements-inference">Requirements Inference<a class="headerlink" href="#requirements-inference" title="Permanent link">&para;</a></h2>
-<p>Required maps are inferred from recognized map-type folders within the texture root, or from detected root-scan textures when no map-type folders are found. This is not a majority or per-set frequency check: a detected map type can become required even if some sets lack it. Sets missing a required map are skipped.</p>
-<p>When manual overrides are active, their map types define the requirements. <strong>Combine Root + Overrides</strong> also includes the root scan's requirements. Use <strong>Dry Run</strong> to inspect the exact required and missing maps before building.</p>
-<p>Base color is always required regardless of what's detected.</p>
+<h2 id="requirements-inference">Required Maps<a class="headerlink" href="#requirements-inference" title="Permanent link">&para;</a></h2>
+<p>Only a base color map is required. Other maps are used when they exist, and the report lists the ones a material lacks.</p>
+<p>Turn on <strong>Advanced Settings &gt; Texture Sources &gt; Require All Map Types</strong> to skip incomplete sets instead. Required maps are then inferred from recognized map-type folders within the texture root, or from detected root-scan textures when no map-type folders are found. This is not a majority check: a detected map type can become required even if some sets lack it.</p>
+<p>When manual overrides are also active, their map types define the requirements. <strong>Combine Root + Overrides</strong> also includes the root scan's requirements. Use <strong>Dry Run</strong> to inspect the exact required and missing maps before building.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>Check the report panel after a build (or dry run) to see exactly which sets were skipped and why.</p>

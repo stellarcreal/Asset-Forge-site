@@ -581,6 +581,7 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      <li class="md-nav__item"><a href="#v111" class="md-nav__link"><span class="md-ellipsis">v1.1.1</span></a></li>
       <li class="md-nav__item"><a href="#v110" class="md-nav__link"><span class="md-ellipsis">v1.1.0</span></a></li>
       
         <li class="md-nav__item">
@@ -682,6 +683,7 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      <li class="md-nav__item"><a href="#v111" class="md-nav__link"><span class="md-ellipsis">v1.1.1</span></a></li>
       <li class="md-nav__item"><a href="#v110" class="md-nav__link"><span class="md-ellipsis">v1.1.0</span></a></li>
       
         <li class="md-nav__item">
@@ -744,6 +746,15 @@
 
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="v111">v1.1.1<a class="headerlink" href="#v111" title="Permanent link">&para;</a></h2>
+<p><em>Texture detection and installation fixes.</em></p>
+<ul>
+<li><strong>Only base color is required</strong> — Materials are built from whichever maps a set has, and the report lists the ones a material lacks. Previously, one set with an extra map could cause others to be skipped. Turn on <strong>Require All Map Types</strong> to skip incomplete sets as before.</li>
+<li><strong>Poly Haven and Poliigon names</strong> — Files such as <code>brick_wall_diff_2k.jpg</code> and <code>Bricks001_COL_4K_METALNESS.jpg</code> are recognized without editing keywords. If a map comes in several sizes, the largest is used.</li>
+<li><strong>Plain file names</strong> — Files named only after their map, such as <code>brick_wall/maps/basecolor.png</code>, take the material name from their folder.</li>
+<li><strong>Normal map choice</strong> — When a set has both OpenGL and DirectX normal maps, the OpenGL one is always used.</li>
+<li><strong>macOS and Linux installation</strong> — The release ZIP now stores its folders in the standard format, so it unpacks correctly outside Windows.</li>
+</ul>
 <h2 id="v110">v1.1.0<a class="headerlink" href="#v110" title="Permanent link">&para;</a></h2>
 <p><em>Workflow and preview update for Asset Forge.</em></p>
 <ul>

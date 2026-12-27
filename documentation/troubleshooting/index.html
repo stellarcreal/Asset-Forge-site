@@ -851,13 +851,15 @@
 <h2 id="materials-are-skipped">Materials are skipped<a class="headerlink" href="#materials-are-skipped" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Missing base color.</strong> Every texture set needs at least a base color map. Check that your base color files match the expected naming keywords.</li>
-<li><strong>Requirements inference.</strong> Requirements come from recognized map-type folders, or detected root-scan textures when no map-type folders are found; they are not based on a majority of sets. Enabled overrides also affect the requirements. Use <strong>Dry Run</strong> to see which maps are required and why each set is skipped.</li>
-<li><strong>Combine Root + Overrides.</strong> When enabled, this merges requirements from both sources — which can make more map types required than intended. Try disabling it if too many sets are being skipped.</li>
+<li><strong>Require All Map Types.</strong> When this is on under <strong>Advanced Settings &gt; Texture Sources</strong>, a set is skipped if it lacks a map type found elsewhere in your textures. Turn it off to require only base color, or use <strong>Dry Run</strong> to see which maps are required and why each set is skipped.</li>
+<li><strong>Combine Root + Overrides.</strong> With <strong>Require All Map Types</strong> on, this merges requirements from both sources — which can make more map types required than intended. Try disabling it if too many sets are being skipped.</li>
+<li><strong>Older version.</strong> Before 1.1.1, sets missing a map that other sets had could be skipped. Update to build them.</li>
 <li><strong>Check the report.</strong> The report panel shows the exact skip reason for each material.</li>
 </ul>
 <h2 id="textures-not-detected">Textures not detected<a class="headerlink" href="#textures-not-detected" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Check naming conventions.</strong> The scanner matches by keywords in the filename. Open <strong>Material Assets &gt; Advanced Settings &gt; Texture Sources &gt; Texture Naming Keywords</strong> to see the current keywords and add yours if needed.</li>
+<li><strong>Packed maps are not used.</strong> Roughness and metallic stored in a single ORM or ARM image are ignored. Use the separate maps if the texture library offers them.</li>
 <li><strong>Check folder structure.</strong> Make sure your textures are inside the Texture Root folder or its subfolders.</li>
 <li><strong>Folder tail keywords.</strong> If your textures are inside a subfolder like <code>maps/</code> or <code>textures/</code>, make sure that folder name is listed in <strong>Folder Tails</strong>.</li>
 <li><strong>File format.</strong> Verify your texture files are in a format Blender supports (PNG, JPEG, TIFF, EXR, etc.).</li>
@@ -884,7 +886,7 @@
 <h2 id="dry-run-shows-unexpected-results">Dry run shows unexpected results<a class="headerlink" href="#dry-run-shows-unexpected-results" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Check overwrite policy.</strong> The policy affects what the dry run reports as "would be overwritten" vs "would be skipped."</li>
-<li><strong>Check Combine Root + Overrides.</strong> This setting changes which maps are required, which affects what gets skipped.</li>
+<li><strong>Check Require All Map Types and Combine Root + Overrides.</strong> These settings change which maps are required, which affects what gets skipped.</li>
 <li><strong>Review keywords.</strong> If textures aren't being detected, the naming keywords may not match your files.</li>
 </ul>
 <div class="admonition tip">

@@ -792,7 +792,7 @@
 <h2 id="material-assets">Material Assets<a class="headerlink" href="#material-assets" title="Permanent link">&para;</a></h2>
 <details class="question">
 <summary>Can it work without normal maps?</summary>
-<p>Yes. Base color is always required; other requirements come from recognized map-type folders or detected root-scan textures, plus any active manual overrides. A detected type can become required even if some sets lack it. Use <strong>Dry Run</strong> to check the requirements for your current setup.</p>
+<p>Yes. Only a base color map is required; other maps are used when they exist. To skip incomplete sets instead, turn on <strong>Require All Map Types</strong> under <strong>Material Assets &gt; Advanced Settings &gt; Texture Sources</strong>.</p>
 </details>
 <details class="question">
 <summary>Does it support UDIMs?</summary>
@@ -812,7 +812,7 @@
 </details>
 <details class="question">
 <summary>My textures aren't being detected. What should I check?</summary>
-<p>Open <strong>Material Assets &gt; Advanced Settings &gt; Texture Sources &gt; Texture Naming Keywords</strong> and verify the keywords match your filename conventions. Also check that your textures are inside the Texture Root folder (or its subfolders) and that <strong>Folder Tails</strong> includes any intermediate folder names like <code>maps</code> or <code>textures</code>.</p>
+<p>Open <strong>Material Assets &gt; Advanced Settings &gt; Texture Sources &gt; Texture Naming Keywords</strong> and verify the keywords match your filename conventions. Also check that your textures are inside the Texture Root folder (or its subfolders) and that <strong>Folder Tails</strong> includes any intermediate folder names like <code>maps</code> or <code>textures</code>. Packed ORM or ARM images are not used.</p>
 </details>
 <details class="question">
 <summary>Does Object mapping unwrap my mesh or use triplanar mapping?</summary>
